@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const output = path.resolve(process.argv[2] || './offline');
-const ids = ['timofey','tikhon','sloan','danik'];
+const ids = ['timofey','tikhon','sloan','danik','gleb'];
 const toText = file => fs.readFileSync(file, 'utf8');
 const mime = {woff2:'font/woff2',webp:'image/webp',mp3:'audio/mpeg',png:'image/png'};
 function uri(file) {

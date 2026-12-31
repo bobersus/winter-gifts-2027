@@ -136,7 +136,8 @@ window.createGiftBox=function createGiftBox(host,T){
     shine.intensity=u>0?7*Math.sin(pi*u):0;
     renderer.render(scene,camera);
   }
-  function dispose(){
+  function dispose(souvenir){
+    if(souvenir)souvenir(renderer);
     scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});
     renderer.dispose();renderer.forceContextLoss();host.replaceChildren();
   }

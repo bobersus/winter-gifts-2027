@@ -6,6 +6,7 @@ doc.style.setProperty('--theme',data.color);
 doc.style.setProperty('--ink',data.ink);
 doc.style.setProperty('--accent',data.accent);
 const shapes={
+  speed:'<path d="M3.3 18a10 10 0 1 1 17.4 0zM12 14l5-6M5 11l1.5.6M11 5v2M19 11l-1.6.7"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/>',
   hand:'<path d="M7.8 13V4a2 2 0 1 1 4 0v7-2a1.8 1.8 0 0 1 3.6 0v2-1a1.7 1.7 0 0 1 3.4 0v2a1.6 1.6 0 0 1 3.2 0v3a7 7 0 0 1-7 7h-1c-3.1 0-5.3-1.6-7.3-4L3 13.5c-1.6-2 1-4 2.5-2.7Z"/><path d="m3 4 1.2 1M9.8 0v.5M16 3l1-1"/>',
   sound:'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
   off:'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/>',
@@ -87,7 +88,7 @@ function introduce(){
   if(shown)return;
   shown=true;phase='intro';present.classList.add('revealed');$('invitation').hidden=false;
   cover.hidden=$('openGift').hidden=true;document.title=data.title+' • 2027';
-  window.setTimeout(()=>box.dispose(),435);
+  window.setTimeout(()=>box.dispose(data.souvenir),435);
 }
 function support(){
   const alert=$('support');alert.hidden=false;
@@ -102,14 +103,14 @@ async function start(){
   root.hidden=false;root.inert=false;
   if(!game)game=window.makeGame({root,face,THREE,sfx,finish});
   phase='game';present.hidden=results.hidden=flakes.hidden=true;$('pause').hidden=false;
-  $('soundMenu').querySelector('#mixer').hidden=true;
+  audio.closeMenu();
   game.resize();game.start();game.resize();game.update(0);
   busy=false;last=performance.now();
 }
 $('playGame').onclick=$('replay').onclick=start;
 function finish(info){
   if(phase!=='game')return;
-  phase='result';result=info;
+  phase='result';result=info;audio.closeMenu();
   root.inert=true;root.hidden=$('pause').hidden=true;
   results.hidden=flakes.hidden=false;
   $('endTitle').textContent=info.title;$('greeting').textContent=data.greeting;
@@ -119,6 +120,7 @@ function finish(info){
     label.textContent=key;count.textContent=value;div.append(label,count);stats.append(div);
   }
   results.scrollTop=0;foil=[];
+  if(data.id==='gleb')sfx('engine',-1);
   if(info.won){sfx('win');spray(W/2,H*.48)}else sfx('fail');
   weather(0);
 }

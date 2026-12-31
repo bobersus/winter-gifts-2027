@@ -5,7 +5,7 @@ window.createPostcard=async function(face,result,d){
   paper.width=W;paper.height=H;
   const c=paper.getContext('2d'),tau=Math.PI*2;
   let seed=2027;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-  const palettes={timofey:['#4b1043','#b01c57','#32183f'],tikhon:['#063b49','#157776','#082e44'],danik:['#1b1663','#26379a','#141744'],sloan:['#0c294e','#07638b','#031e41']};
+  const palettes={timofey:['#4b1043','#b01c57','#32183f'],tikhon:['#063b49','#157776','#082e44'],danik:['#1b1663','#26379a','#141744'],sloan:['#0c294e','#07638b','#031e41'],gleb:['#10224e','#204496','#0b1838']};
   const [night,mid,bottom]=palettes[d.id],yellow='#ffde8d',white='#fffcf0';
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,night);g.addColorStop(.33,mid);g.addColorStop(.73,night);g.addColorStop(1,bottom);
   c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -55,6 +55,10 @@ window.createPostcard=async function(face,result,d){
   const scale=Math.min(342/face.height,352/face.width);
   c.drawImage(face,-face.width*scale*.5,-face.height*scale*.5,face.width*scale,face.height*scale);c.restore();
   star(708,277,36,white);star(363,472,32);star(384,529,10,white);
+  if(d.sticker){
+    c.save();c.shadowColor='#030a33a6';c.shadowBlur=15;c.shadowOffsetY=10;
+    c.drawImage(d.sticker,613,408,298,186);c.restore();
+  }
   text(result.title,638,51,'Unbounded',yellow,899,540,'center',700);
   const stats=result.stats,length=stats.length;
   const row=Math.min(88,272/length),height=row*length;
