@@ -1,0 +1,159 @@
+/* The labels borrow the cream, red and turquoise inks of the tins in the city. */
+#game .mayo-city {
+  --ink: #103f50;
+  --paper: #fffae7;
+  --cherry: #d82141;
+  --teal: #04776b;
+  --edge: clamp(12px, 3.2vw, 36px);
+  font: 900 16px/1.1 Nunito, sans-serif;
+  color: var(--ink);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #98bfdf;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.mayo-city > canvas { width: 100%; height: 100%; display: block; position: absolute; inset: 0 }
+.mayo-city * { box-sizing: border-box; pointer-events: none; }
+.mayo-city .m-top {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top, 0px) + 10px);
+  transform: translateX(-50%);
+  width: min(390px, calc(100% - 126px));
+  background: var(--paper);
+  padding: 8px clamp(9px, 3.2vw, 21px) 7px;
+  border: 2px solid #fff;
+  border-radius: 22px 22px 27px 27px;
+  box-shadow: inset 0 0 0 2px #e6c496, 0 4px 0 #15404f, 0 8px 18px #19234d36;
+}
+.mayo-city .m-stats { display: flex; align-items: center; justify-content: space-between; gap: 5px }
+.mayo-city .m-stats strong {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 700 clamp(13px, 4vw, 22px)/1.2 Unbounded,sans-serif;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.mayo-city .m-stats svg { width: 1.15em; height: 1.15em }
+.mayo-city .m-stats strong:first-child { color: var(--cherry) }
+.mayo-city .m-stats strong:last-child { color: var(--teal) }
+.mayo-city .m-stats .m-late { animation: mBeat .55s infinite alternate; }
+@keyframes mBeat { to { transform: scale(1.09); color: #fa3b04 } }
+.mayo-city .m-meter {
+  position: relative; margin: 6px 0 4px; background: #d6e0d4;
+  border-radius: 9px; overflow: hidden; height: 10px;
+  box-shadow: inset 0 1px 2px #173a4d75;
+}
+.mayo-city .m-meter::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 9 - 2px), var(--paper) calc(100% / 9 - 2px) calc(100% / 9));
+}
+.mayo-city .m-meter i {
+  display: block; width: 100%; height: 100%; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg,#ff9f20,#f04c28 53%,#d91750); transition: transform .18s ease-out;
+}
+.mayo-city .m-target { text-align: center; font-size: clamp(11px,3vw,15px); line-height: 1.05; letter-spacing: .02em }
+.mayo-city .m-target span { color: var(--cherry); margin-right: .4em }
+.mayo-city .m-stick {
+  position: absolute;
+  left: max(var(--edge), env(safe-area-inset-left));
+  bottom: calc(var(--bottom, 0px) + var(--edge));
+  width: clamp(90px, min(30vw, 27vh), 145px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #16355666;
+  border: 2px solid #fff9;
+  box-shadow: 0 4px 10px #142b5440, inset 0 0 0 5px #16355630;
+  display: grid;
+  place-items: center;
+}
+.mayo-city .m-stick svg { position: absolute; width: 91%; height: 91%; fill: #fff9 }
+.mayo-city .m-stick b {
+  width: 45%; height: 45%; display: block; border-radius: 50%;
+  background: radial-gradient(circle at 42% 30%, #fffef4, #ffeda6);
+  border: 3px solid white;
+  box-shadow: 0 5px 0 #cc9f5d, 0 10px 14px #14334b77;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mayo-city .m-stick { opacity: .8 }
+}
+.mayo-city .m-gauge {
+  position: absolute; bottom: calc(var(--bottom, 0px) + var(--edge) + 16px);
+  right: max(calc(var(--edge) + 7px),env(safe-area-inset-right));
+  width: clamp(80px, min(24vw, 22vh), 126px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#ffca32 var(--charge,0deg), #23456388 0);
+  box-shadow: 0 5px 0 #133451, 0 9px 16px #17304a44;
+  border: 3px solid white;
+  transform: rotate(-6deg);
+  display: grid; place-items: center;
+}
+.mayo-city .m-gauge b {
+  display: grid; place-content: center; place-items: center;
+  width: 83%; height: 83%; border-radius: 50%; padding-bottom: 5%;
+  font: 700 clamp(16px, min(5vw,4.2vh), 26px)/1 Unbounded,sans-serif;
+  color: var(--cherry); background: var(--paper);
+  border: 2px solid #137763;
+}
+.mayo-city .m-gauge b::before {
+  content: '★'; color: #ffaf1a; font-size: .75em; margin-bottom: 1px;
+}
+.mayo-city .m-gauge em {
+  position: absolute; display: block; bottom: -3%; left: -9%; width: 118%; text-align: center;
+  border-radius: 7px; color: white; font: 900 clamp(10px,min(2.9vw,2.6vh),14px)/1 Nunito,sans-serif;
+  letter-spacing: .025em; padding: 5px 0; background: #ce1731;
+  border: 2px solid white; box-shadow: 0 3px 0 #802035;
+}
+.mayo-city .m-boom {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, #ffe05255);
+  opacity: 0; transition: opacity .3s;
+}
+.mayo-city.m-super .m-boom { opacity: 1 }
+.mayo-city.m-super .m-gauge { animation: mGlow .42s infinite alternate }
+@keyframes mGlow { to { transform: scale(1.07) rotate(3deg); box-shadow: 0 0 29px 7px #ffda3b } }
+.mayo-city .m-notice {
+  position: absolute; top: max(20%, calc(var(--top,0px) + 108px)); left: 50%;
+  transform: translate(-50%,-50%) rotate(-3deg) scale(.8);
+  border-radius: 9px; background: var(--teal); box-shadow: 0 4px 0 #0b364d;
+  border: 2px solid white; color: white; text-align: center;
+  width: max-content; max-width: 90%; padding: 8px 15px;
+  font: 700 clamp(12px,3.8vw,22px)/1.18 Unbounded,sans-serif;
+  transition: transform .2s,opacity .2s; opacity: 0;
+}
+.mayo-city .m-notice.m-visible { transform: translate(-50%,-50%) rotate(-3deg) scale(1); opacity: 1 }
+.mayo-city .m-notice.m-gold { background: #ffd444; color: #762017; box-shadow: 0 4px 0 #af4e02 }
+.mayo-city .m-notice.m-red { background: var(--cherry); }
+.mayo-city .m-score {
+  position: absolute; top: 39%; left: 70%; white-space: nowrap;
+  font: 700 clamp(15px,4.5vw,28px)/1 Unbounded,sans-serif;
+  color: #faffea; text-shadow: 1px 2px 0 #066c5e;
+  -webkit-text-stroke: 5px #087268; paint-order: stroke fill; opacity: 0;
+}
+.mayo-city.m-ending .m-stick,.mayo-city.m-ending .m-top,.mayo-city.m-ending .m-gauge { display: none }
+.mayo-city.m-ending .m-notice { top: calc(13% + var(--top, 0px)) }
+@media (max-height: 500px) {
+  .mayo-city .m-top { top: calc(6px + var(--top,0px)); width: min(305px,calc(100% - 124px)); padding: 6px 15px 5px }
+  .mayo-city .m-stats strong { font-size: 15px }
+  .mayo-city .m-meter { margin: 3px 0; height: 6px }
+  .mayo-city .m-target { font-size: 11px }
+  .mayo-city .m-notice { top: calc(85px + var(--top,0px)); font-size: 12px; padding: 4px 10px }
+  .mayo-city .m-stick,.mayo-city .m-gauge { bottom: calc(var(--bottom,0px) + 14px) }
+}
+@media (max-width: 348px) {
+  .mayo-city .m-stats strong { font-size: 12px; gap: 3px }
+  .mayo-city .m-stats strong:last-child svg { display: none }
+}
+
+.mayo-city .m-compass {
+  width: clamp(31px, min(10vw,6.6vh), 51px);
+  position: absolute;
+  aspect-ratio: 56/48;
+  transform-origin: center;
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px #12294999);
+}
+.mayo-city .m-compass svg { width: 100%; height: 100%; display: block; animation: mPoint .46s infinite alternate ease-in-out }
+@keyframes mPoint { to { transform: translateY(-13%) } }

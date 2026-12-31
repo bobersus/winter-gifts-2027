@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" data-game="sloan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#09244d">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Тебе подарок от Арсения 🎁</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='51' font-size='51'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/winter.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="game" hidden></div>
+<section id="present">
+  <div id="snowField"></div>
+  <div id="aura"></div>
+  <div id="gift3d"></div>
+  <div id="cover">
+    <div id="year"><i></i><b>2027</b><i></i></div>
+    <h1>Тебе подарок<br><span>от Арсения <span class="parcel">🎁</span></span></h1>
+  </div>
+  <button id="openGift" class="cta"><span data-icon="hand"></span>Нажми, чтобы открыть</button>
+  <div id="invitation" hidden class="glare">
+    <div class="gameBadge"><span data-icon="sun"></span>Саня • 2027</div>
+    <h2>Последний<br><span>волос: Слоун</span></h2>
+    <div class="portrait" id="starPortrait"></div>
+    <p class="brief">Сохрани хотя бы один волос за 60 секунд. Солнечный зайчик ослепит врагов на 4 секунды!</p>
+    <p class="commands">Бег — джойстик или WASD • Вспышка — ☀ или пробел</p>
+    <button id="playGame" class="cta"><span data-icon="play"></span>В бой!</button>
+  </div>
+</section>
+<canvas id="flakes" aria-hidden="true"></canvas>
+<section id="results" class="glare" hidden>
+  <article id="endPanel">
+    <div class="portrait" id="endPortrait"></div>
+    <h2 id="endTitle"></h2>
+    <div id="endStats"></div>
+    <p id="greeting"></p>
+    <div class="signature">С Новым 2027 годом! 🎄<br>С любовью, Арсений ❤️</div>
+    <button id="replay" class="cta"><span data-icon="replay"></span>Пройти ещё раз</button>
+    <button id="saveCard" class="secondary"><span data-icon="download"></span>Сохранить открытку в PNG</button>
+  </article>
+</section>
+<div id="postcard" hidden>
+  <button id="closeCard" class="round" aria-label="Закрыть" data-icon="x"></button>
+  <img id="pngPreview" alt="Новогодняя открытка">
+  <p>На телефоне можно зажать открытку для сохранения</p>
+  <div class="pngActions"><a id="downloadCard" class="cta" download>Скачать PNG</a><button class="secondary" id="shareCard" hidden>Поделиться</button></div>
+</div>
+<div id="pausePanel" hidden><div class="pauseBox"><h2>Пауза</h2><button class="cta" id="resume"><span data-icon="play"></span>Продолжить</button></div></div>
+<button id="pause" class="round" data-icon="pause" aria-label="Пауза" hidden></button>
+<aside id="soundMenu">
+  <button id="sound" class="round" data-icon="sound" aria-label="Настройки звука" aria-expanded="false"></button>
+  <div id="mixer" hidden><button id="mute" class="round" data-icon="sound" aria-label="Выключить звук"></button><label for="volume">Громкость <span id="percent"></span></label><input id="volume" type="range" min="0" max="100" step="1"></div>
+</aside>
+<div id="support" hidden></div>
+<audio id="music" src="music.mp3" preload="auto" loop playsinline></audio>
+<audio id="opening" src="../shared/gift.mp3" preload="auto" playsinline></audio>
+<script>window.GIFT={"id":"sloan","name":"Саня","title":"Последний волос: Слоун","lines":["Последний","волос: Слоун"],"desc":"Сохрани хотя бы один волос за 60 секунд. Солнечный зайчик ослепит врагов на 4 секунды!","controls":"Бег — джойстик или WASD • Вспышка — ☀ или пробел","play":"В бой!","greeting":"Пусть в новом году растут доходы, раз волосы уже передумали.","color":"#53dfcf","accent":"#ffd961","ink":"#023c59","style":"glare","icon":"sun"}</script>
+<script src="../shared/three.js"></script>
+<script src="face.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../shared/box.js"></script>
+<script src="../shared/card.js"></script>
+<script src="game.js"></script>
+<script src="../shared/app.js"></script>
+</body>
+</html>

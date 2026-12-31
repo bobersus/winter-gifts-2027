@@ -1,0 +1,117 @@
+/* Шкала волос и кнопка-вспышка живут поверх трёхмерной площади. */
+#game .sl-frost {
+  position:absolute; inset:0; overflow:hidden; isolation:isolate; color:#fff;
+  background:#96caff; font:800 16px/1.2 Nunito,sans-serif;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  --sl-up:max(12px,calc(var(--top,0px) + 8px));
+  --sl-down:max(18px,calc(var(--bottom,0px) + 12px));
+  --sl-side:clamp(16px,5vw,50px);
+  --sl-gold:#ffec82;
+}
+.sl-frost > canvas { position:absolute; inset:0; width:100%; height:100%; display:block }
+.sl-frost .sl-fx { pointer-events:none; }
+.sl-frost::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(to bottom,#0e225e44 0%,transparent 16%,transparent 76%,#10194b38 100%);
+}
+.sl-frost .sl-hud { position:absolute; inset:0; z-index:2; pointer-events:none }
+.sl-frost .sl-meter, .sl-frost .sl-say, .sl-frost .sl-status {
+  position:absolute; left:50%; transform:translateX(-50%);
+  background:linear-gradient(165deg,#21396a 0%,#111b40 86%); border:2px solid #e8fbff;
+  border-radius:28px; box-shadow:0 3px 0 #243468,0 6px 18px #131c4955;
+}
+.sl-frost .sl-meter {
+  top:var(--sl-up); width:min(248px,calc(100% - 130px)); height:54px;
+  display:flex; align-items:center; padding:2px 6%; padding-inline:min(4vw,16px);
+  justify-content:space-between; gap:9px;
+}
+.sl-frost .sl-hairs { display:flex; gap:clamp(1px,1vw,4px); align-items:center; flex:1; min-width:0 }
+.sl-frost .sl-hair { display:block; width:30%; height:auto; max-width:32px; transition:transform .28s,opacity .28s }
+.sl-frost .sl-hair:nth-child(2) { transform:rotate(9deg) }
+.sl-frost .sl-hair.lost { opacity:.22; transform:translateY(3px) rotate(25deg); filter:grayscale(1) }
+.sl-frost .sl-clock {
+  font:700 clamp(16px,4.7vw,22px)/1 Unbounded,Nunito,sans-serif; font-variant-numeric:tabular-nums;
+  min-width:4.15em; padding:4px 0 4px 10px; text-align:center; border-left:1px solid #d2e8ff40;
+}
+.sl-frost .sl-boss .sl-clock { color:#ff9881 }
+.sl-frost .sl-meter-track {
+  height:5px; background:#0b173c; border-radius:4px; bottom:0; left:11%; right:11%; overflow:hidden;
+  position:absolute;
+}
+.sl-frost .sl-meter-track i { display:block; height:100%; background:#4dffe0; transform-origin:left; border-radius:4px }
+.sl-frost .sl-boss .sl-meter-track i { background:#ff8a78 }
+.sl-frost .sl-status, .sl-frost .sl-say {
+  font-size:clamp(13px,3.8vw,16px); font-weight:900; text-align:center; padding:7px 15px;
+  transition:opacity .2s,transform .25s; line-height:1.13;
+}
+.sl-frost .sl-status {
+  top:calc(var(--sl-up) + 64px); font-size:clamp(12px,3.4vw,14px);
+  border-width:1px; white-space:nowrap; color:#91ffff;
+}
+.sl-frost .sl-say {
+  bottom:calc(var(--sl-down) + 24px); width:max-content; max-width:min(420px,calc(100% - 370px));
+  padding:10px 19px; text-wrap:balance;
+}
+.sl-frost .sl-say[data-kind=bad] { background:#a22655; color:#fff8ce }
+.sl-frost .sl-say[data-kind=gold] { color:#16204b; border-color:white; background:var(--sl-gold) }
+.sl-frost .sl-say[data-kind=good] { color:#142848; border-color:white; background:#7affdd }
+.sl-frost .sl-say:empty, .sl-frost .sl-status:empty { opacity:0; transform:translate(-50%,8px) scale(.8) }
+.sl-frost .sl-joy, .sl-frost .sl-sun {
+  width:clamp(106px,26vw,132px); aspect-ratio:1; position:absolute;
+  bottom:calc(var(--sl-down) + 24px); border-radius:50%;
+}
+.sl-frost .sl-joy {
+  left:var(--sl-side); display:grid; place-items:center;
+  background:radial-gradient(circle,#30447472,#17234870); border:3px solid #fff9;
+  box-shadow:inset 0 5px 16px #0f246f5c,0 2px 6px #24408352;
+}
+.sl-frost .sl-joy > svg { position:absolute; width:100%; height:100% }
+.sl-frost .sl-thumb {
+  width:47%; height:47%; border-radius:50%; display:block; background:radial-gradient(circle at 38% 25%,#fff,#dcf8ff 48%,#84dfef);
+  box-shadow:inset 0 3px 3px #fff,0 5px 0 #598fcf,0 9px 16px #10143572;
+}
+.sl-frost .sl-sun {
+  --arc:360deg; right:var(--sl-side); pointer-events:auto; touch-action:none; cursor:pointer;
+  padding:5px; border:3px solid white; color:#122042;
+  background:conic-gradient(#fff6bc var(--arc),#28416f 0); box-shadow:0 5px 0 #a85e24,0 10px 26px #49367360;
+  width:clamp(94px,24vw,118px); outline-offset:6px; min-height:0;
+  appearance:none; -webkit-tap-highlight-color:transparent;
+}
+.sl-frost .sl-sun-in {
+  position:absolute; inset:4px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(ellipse at 42% 34%,#fff88e,#ffb921 65%,#ef8015);
+  box-shadow:inset 0 4px 0 #ffffff66,inset 0 -3px 0 #db772b;
+}
+.sl-frost .sl-sun-in svg { display:block; width:84%; height:84% }
+.sl-frost .sl-sun:active { transform:translateY(4px) scale(.97) }
+.sl-frost .sl-sun.waiting { box-shadow:0 5px 0 #2f4177,0 10px 26px #49367360 }
+.sl-frost .sl-sun.waiting .sl-sun-in { background:#203769; box-shadow:inset 0 4px 10px #0e1949 }
+.sl-frost .sl-sun.waiting svg { opacity:.18 }
+.sl-frost .sl-sun b {
+  position:absolute; inset:0; display:grid; place-items:center; color:white;
+  font:700 clamp(24px,6.6vw,32px)/1 Unbounded, sans-serif;
+}
+.sl-frost .sl-foot {
+  position:absolute; top:calc(100% + 13px); left:50%; transform:translateX(-50%);
+  min-width:max-content; font:900 13px/1 Nunito,sans-serif; letter-spacing:.01em;
+  text-shadow:0 1px 5px #163062,1px 1px 0 #142956,-1px -1px 0 #142956;
+  color:#fff; text-align:center;
+}
+.sl-frost .sl-hud.ended { opacity:0; transition:opacity .3s }
+.sl-frost .sl-hud.ended * { pointer-events:none }
+@media (max-width:680px) {
+  .sl-frost .sl-say { bottom:calc(var(--sl-down) + 174px); max-width:90% }
+  .sl-frost .sl-sun { right:max(27px,var(--sl-side)) }
+  .sl-frost .sl-foot { font-size:12px }
+}
+@media (max-height:640px) {
+  .sl-frost .sl-meter { height:44px }
+  .sl-frost .sl-status { top:calc(var(--sl-up) + 52px) }
+  .sl-frost .sl-joy { width:92px }
+  .sl-frost .sl-sun { width:84px; right:max(32px,var(--sl-side)) }
+  .sl-frost .sl-say { bottom:calc(var(--sl-down) + 126px); font-size:13px; padding:7px 14px }
+}
+@media (max-height:490px) {
+  .sl-frost { --sl-side:22px; --sl-down:9px }
+  .sl-frost .sl-say { max-width:calc(100% - 274px); bottom:var(--sl-down) }
+}
